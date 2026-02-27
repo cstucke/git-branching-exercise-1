@@ -13,7 +13,9 @@
     "type": "git",
     "url": "git+https://github.com/cstucke/git-branching-exercise-1.git"
   },
-  "keywords": [],
+  "keywords": [
+    "node"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
