@@ -17,3 +17,19 @@ export async function createPost(title, content) {
     throw error;
   }
 }
+
+export async function deletePost(id) {
+  const query = "DELETE FROM posts WHERE id = $1 RETURNING id;";
+  try {
+    const { rows } = await pool.query(query, [id]);
+    if (rows.length === 0) {
+      console.log(`⚠️ No post found with ID: ${id}`);
+      return false;
+    }
+    console.log(`✅ Post ${id} deleted successfully.`);
+    return true;
+  } catch (error) {
+    console.error("❌ Error deleting post:", error.message);
+    throw error;
+  }
+}
